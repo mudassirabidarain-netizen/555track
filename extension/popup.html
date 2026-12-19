@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232767f1'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='22' fill='white' font-family='Arial'%3E555%3C/text%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    body { width: 650px; margin: 0; color: #20263b; background: #f8fbff; font-family: Arial, sans-serif; }
+    .shell { padding: 0 20px 18px; }
+    header { height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #fff; border-bottom: 1px solid #e8edf4; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: #2767f1; font-size: 14px; font-weight: 800; }
+    .brand strong { font-size: 27px; letter-spacing: -1px; }
+    .account-pill { height: 38px; display: flex; align-items: center; border: 1px solid #dde4ef; border-radius: 19px; background: #fff; padding: 0 13px; color: #30394f; font-size: 13px; font-weight: 700; }
+    .card { margin-top: 20px; padding: 20px 20px 16px; border: 1px solid #e4eaf2; border-radius: 14px; background: #fff; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; }
+    .service { display: flex; align-items: center; gap: 10px; }
+    .service-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; color: #fff; background: #202939; font-family: Georgia, serif; font-size: 30px; font-weight: 700; }
+    .service-icon.amazon { background: #202939; }
+    .service-icon.aliexpress { background: #ef4b32; font-family: Arial, sans-serif; font-size: 23px; }
+    .service-name strong { display: block; font-size: 20px; }
+    .service-name span { display: block; margin-top: 2px; color: #69758a; font-size: 13px; }
+    .toggle { position: relative; width: 58px; height: 34px; border: 0; border-radius: 17px; background: #dfe4ec; padding: 0; cursor: pointer; }
+    .toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(27,38,55,.18); transition: .2s; }
+    .toggle.on { background: #2767f1; }
+    .toggle.on::after { left: 28px; }
+    .details { display: grid; gap: 14px; margin-top: 20px; }
+    .detail-row { min-height: 42px; display: grid; grid-template-columns: 150px 1fr; align-items: center; }
+    .detail-row label { color: #2767f1; font-size: 15px; }
+    .detail-row select, .account-value { justify-self: end; }
+    .detail-row select { height: 38px; min-width: 96px; border: 1px solid #dde4ef; border-radius: 8px; color: #69758a; background: #fff; padding: 0 12px; }
+    .account-value { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .account-value button { height: 32px; border: 0; border-radius: 7px; background: #edf2f8; color: #3e4a60; padding: 0 13px; font-weight: 700; cursor: pointer; }
+    .connected { color: #1aaa70; font-weight: 700; }
+    .sync { height: 48px; width: 100%; margin-top: 4px; border: 1px solid #b9cff9; border-radius: 8px; color: #2767f1; background: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .sync span { margin-right: 8px; font-size: 19px; }
+    .idle { margin: 10px 0 0; color: #69758a; font-size: 12px; }
+    .paused { margin: 14px 0 0; color: #69758a; font-size: 14px; }
+    .paused strong { color: #2767f1; }
+    footer { height: 54px; display: flex; align-items: flex-end; justify-content: space-between; color: #69758a; font-size: 12px; }
+    footer button { border: 0; color: #2767f1; background: transparent; font-weight: 700; cursor: pointer; }
+    @media (max-width: 650px) { body { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">555</span><strong>555Track</strong></div>
+    <button class="account-pill">seller@555track.com</button>
+  </header>
+  <div class="shell">
+    <section class="card">
+      <div class="card-head">
+        <div class="service">
+          <span class="service-icon amazon">a</span>
+          <div class="service-name"><strong>Amazon</strong><span>Tracking checker</span></div>
+        </div>
+        <button class="toggle on" id="amazonToggle" aria-label="Toggle Amazon"></button>
+      </div>
+      <div class="details">
+        <div class="detail-row"><label>Marketplace</label><select><option>.de</option><option>.com</option><option>.co.uk</option><option>.com.au</option></select></div>
+        <div class="detail-row"><label>Account</label><div class="account-value"><button id="refresh">Refresh</button><span>seller@555track.com</span></div></div>
+        <div class="detail-row"><label>Connection</label><span class="connected">Linked</span></div>
+      </div>
+      <button class="sync" id="sync"><span>↻</span>Sync recent orders</button>
+      <p class="idle" id="amazonStatus">Amazon checker is currently idle.</p>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div class="service">
+          <span class="service-icon aliexpress">Ali</span>
+          <div class="service-name"><strong>AliExpress</strong><span>Tracking checker</span></div>
+        </div>
+        <button class="toggle" id="aliToggle" aria-label="Toggle AliExpress"></button>
+      </div>
+      <p class="paused"><strong>Paused</strong> — turn on to upload AliExpress tracking automatically.</p>
+    </section>
+    <footer><span>©2026 555Track</span><button id="diagnostics">Diagnostics</button></footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

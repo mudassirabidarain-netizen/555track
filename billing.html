@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>555Track Billing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232869ef'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='22' fill='white' font-family='Arial'%3E555%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="brand app-brand" href="index.html"><span class="brand-mark">555</span><span>Track</span></a>
+    <nav><a href="dashboard.html"><span>▦</span>Dashboard</a><a href="dashboard.html#orders"><span>▤</span>Orders</a><a href="settings.html"><span>⚙</span>Settings</a><a class="active" href="billing.html"><span>◇</span>Billing</a></nav>
+  </aside>
+  <main class="app-main">
+    <header class="app-header"><div><small>Subscription and usage</small><h1>Billing</h1></div></header>
+    <section class="billing-grid">
+      <article><small>Current plan</small><h2>Business</h2><p>$29.99 / month</p><button class="btn btn-primary" id="updatePlan">Update plan</button></article>
+      <article><small>Conversion credits</small><h2 id="creditCount">112</h2><p>of 200 credits used</p><button class="btn btn-primary" id="buyCredits">Buy credits</button></article>
+      <article><small>Next renewal</small><h2>14 Jan 2027</h2><p>Demo monthly billing</p><button class="btn btn-ghost" id="cancelPlan">Cancel plan</button></article>
+    </section>
+    <section class="invoice-card"><h2>Payment history</h2><table><thead><tr><th>DATE</th><th>DESCRIPTION</th><th>STATUS</th><th>AMOUNT</th></tr></thead><tbody><tr><td>14 Dec 2026</td><td>Business plan · Monthly</td><td><span class="status delivered">Paid</span></td><td>$29.99</td></tr><tr><td>11 Dec 2026</td><td>500 bonus credits</td><td><span class="status delivered">Paid</span></td><td>$29.75</td></tr></tbody></table></section>
+  </main>
+  <div class="toast" id="billingToast"></div>
+  <script src="billing.js"></script>
+</body>
+</html>

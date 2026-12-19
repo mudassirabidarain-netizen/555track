@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>555Track Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232869ef'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='22' fill='white' font-family='Arial'%3E555%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="brand app-brand" href="index.html"><span class="brand-mark">555</span><span>Track</span></a>
+    <nav>
+      <a class="active" href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="dashboard.html#orders"><span>▤</span>Orders</a>
+      <a href="settings.html"><span>⚙</span>Settings</a>
+      <a href="index.html#pricing"><span>◇</span>Billing</a>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <header class="app-header"><div><small>Monday, 19 December</small><h1>Dashboard</h1></div><div class="profile"><span>5</span><button>Alex Morgan⌄</button></div></header>
+    <section class="metric-grid">
+      <article><div><small>Total Trackings</small><strong>156</strong><span>/ 1500</span></div><b class="metric-icon">▣</b></article>
+      <article><div><small>Converted</small><strong>310</strong><span>/ 200</span></div><b class="metric-icon blue">↻</b></article>
+      <article><div><small>Bonus Credits</small><strong>112</strong><span>credits</span></div><b class="metric-icon amber">◎</b></article>
+      <article><div><small>Orders</small><strong>774</strong><span>last 30 days</span></div><b class="metric-icon green">↗</b></article>
+    </section>
+    <section class="orders-card" id="orders">
+      <div class="orders-toolbar">
+        <div class="search"><span>⌕</span><input placeholder="Search order, item or tracking"></div>
+        <div class="filters"><select><option>All statuses</option><option>In transit</option><option>Delivered</option></select><select><option>All suppliers</option><option>Amazon</option><option>AliExpress</option></select><button class="btn btn-primary">Search</button></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>DATE</th><th>PRODUCT</th><th>SUPPLIER</th><th>BUYER</th><th>SOLD</th><th>TRACKING</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>

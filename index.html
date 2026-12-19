@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>555Track - Shipping, simplified</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232869ef'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='22' fill='white' font-family='Arial'%3E555%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="555Track home">
+      <span class="brand-mark">555</span><span>Track</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#track">Track</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" data-open="login">Log in</button>
+      <button class="btn btn-primary" data-open="signup">Create account</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="track">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">One tracking link. Less friction.</span>
+          <h1>Turn marketplace tracking into <span>555Track</span> tracking.</h1>
+          <p>Connect eBay and Amazon, match your orders, and give buyers a clean, reliable delivery experience.</p>
+          <div class="track-card">
+            <label for="trackingInput">Track a package</label>
+            <div class="track-row">
+              <input id="trackingInput" type="text" placeholder="Enter tracking number" value="555-TRACK-2026">
+              <button class="btn btn-primary" id="trackButton">Track</button>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-preview" aria-label="Dashboard preview">
+          <div class="preview-sidebar">
+            <span class="mini-logo">555</span>
+            <span class="side-icon active">▦</span>
+            <span class="side-icon">□</span>
+            <span class="side-icon">◎</span>
+          </div>
+          <div class="preview-main">
+            <div class="preview-head">
+              <div><small>Dashboard</small><strong>Good morning, Alex</strong></div>
+              <button class="avatar">A</button>
+            </div>
+            <div class="stat-grid">
+              <article><small>Trackings</small><strong>156</strong><span>of 1500</span></article>
+              <article><small>Converted</small><strong>310</strong><span>this month</span></article>
+              <article><small>Credits</small><strong>112</strong><span>available</span></article>
+            </div>
+            <div class="preview-chart">
+              <div class="chart-title"><strong>Sales activity</strong><small>Last 30 days</small></div>
+              <svg viewBox="0 0 560 150" role="img" aria-label="Sales chart">
+                <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f75ff" stop-opacity=".22"/><stop offset="1" stop-color="#2f75ff" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 112 C60 108,70 74,120 88 S190 48,225 71 S300 130,350 104 S430 42,470 66 S520 80,560 38 V150 H0Z" fill="url(#fill)"/>
+                <path d="M0 112 C60 108,70 74,120 88 S190 48,225 71 S300 130,350 104 S430 42,470 66 S520 80,560 38" fill="none" stroke="#2f75ff" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">Why 555Track</span>
+        <h2>Tracking automation,<br>without the busywork.</h2>
+      </div>
+      <div class="features">
+        <article><div class="feature-icon blue">↗</div><h3>Match orders</h3><p>Find matching eBay orders and supplier shipments in one clean workflow.</p></article>
+        <article><div class="feature-icon green">⇄</div><h3>Convert tracking</h3><p>Create a branded 555Track number and upload it back to the buyer order.</p></article>
+        <article><div class="feature-icon amber">◎</div><h3>Monitor delivery</h3><p>Keep shipment status visible and buyers informed as packages move.</p></article>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+      <div class="section-heading">
+        <span class="eyebrow">Simple pricing</span>
+        <h2>Start small. Scale when ready.</h2>
+      </div>
+      <div class="pricing-card">
+        <div><small>BUSINESS</small><h3>$29.99 <span>/ month</span></h3></div>
+        <ul><li>3 connected marketplaces</li><li>1,500 conversion credits</li><li>Delivery monitoring</li></ul>
+        <button class="btn btn-primary" data-open="signup">Start free trial</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <h2 id="modalTitle">Create account</h2>
+      <p id="modalText">Start your 555Track workspace.</p>
+      <form id="accountForm">
+        <label>Name<input type="text" placeholder="Your name"></label>
+        <label>Email<input type="email" placeholder="you@example.com"></label>
+        <label>Password<input type="password" placeholder="At least 8 characters"></label>
+        <button class="btn btn-primary full" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
